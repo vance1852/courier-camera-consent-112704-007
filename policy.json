@@ -1,0 +1,14 @@
+{
+  "sites": {
+    "street": {
+      "capture": true
+    },
+    "breakroom": {
+      "capture": false
+    }
+  },
+  "clips": {
+    "X": "synthetic"
+  },
+  "independent_chunk_rule": "完整独立块可交付"
+}

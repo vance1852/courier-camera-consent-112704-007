@@ -1,0 +1,15 @@
+{
+  "cam": {
+    "kind": "recorder",
+    "tick_unit": "s"
+  },
+  "dock": {
+    "kind": "transfer"
+  },
+  "review": {
+    "kind": "request"
+  },
+  "target": {
+    "kind": "recipient"
+  }
+}

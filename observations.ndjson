@@ -1,0 +1,22 @@
+{"seq": 1, "device": "cam", "kind": "switch", "tick": 0, "boot": 7, "covered": false}
+{"seq": 2, "device": "cam", "kind": "zone", "tick": 0, "boot": 7, "site": "street"}
+{"seq": 3, "device": "cam", "kind": "capture", "boot": 7, "file": "X", "from": 0, "until": 70}
+{"seq": 4, "device": "cam", "kind": "segment", "boot": 7, "file": "X", "id": "X-a", "from": 0, "until": 20, "independent": true, "payload_hex": "0102030405060708", "sha256": "66840dda154e8a113c31dd0ad32f7f3a366a80e8136979d8f5a101d3d29d6f72"}
+{"seq": 5, "device": "cam", "kind": "segment", "boot": 7, "file": "X", "id": "X-b", "from": 20, "until": 40, "independent": true, "payload_hex": "1011121314151617", "sha256": "b2aaa79d46b694069b0842d6c933236a0865142674a56a957ebae5f2028af6b9"}
+{"seq": 6, "device": "cam", "kind": "segment", "boot": 7, "file": "X", "id": "X-c", "from": 40, "until": 70, "independent": true, "payload_hex": "aabbcc1020304050", "sha256": "e66cc0b6553d405cb77b5f49936d8790a31a7cfbb3c817794c2824d303cd7a01"}
+{"seq": 7, "device": "review", "kind": "allow", "case": "R-1", "file": "X", "target": "target", "from": 0, "until": 70}
+{"seq": 8, "device": "review", "kind": "allow", "case": "R-2", "file": "X", "target": "target", "from": 0, "until": 25}
+{"seq": 9, "device": "review", "kind": "request", "case": "R-1", "file": "X", "from": 0, "until": 70}
+{"seq": 10, "device": "cam", "kind": "zone", "tick": 20, "boot": 7, "site": "breakroom", "arrived": 68}
+{"device": "cam", "kind": "proof_range", "boot": 7, "component": ["switch", "zone"], "from_tick": 0, "until_tick": 20, "at": 72, "seq": 11}
+{"seq": 12, "device": "dock", "kind": "part_sent", "case": "R-1", "chunk": "X-a", "from": 0, "until": 20, "at": 73, "send": "e1"}
+{"seq": 13, "device": "target", "kind": "taken", "case": "R-1", "chunk": "X-a", "from": 0, "until": 20, "at": 74, "send": "e1"}
+{"seq": 14, "device": "cam", "kind": "switch", "tick": 20, "boot": 7, "covered": true, "arrived": 78}
+{"seq": 15, "device": "cam", "kind": "switch", "tick": 40, "boot": 7, "covered": false, "arrived": 79}
+{"seq": 16, "device": "cam", "kind": "zone", "tick": 40, "boot": 7, "site": "street", "arrived": 80}
+{"device": "cam", "kind": "proof_range", "boot": 7, "component": ["switch", "zone"], "from_tick": 20, "until_tick": 70, "at": 82, "seq": 17}
+{"seq": 18, "device": "dock", "kind": "part_sent", "case": "R-1", "chunk": "X-c", "from": 40, "until": 70, "at": 83, "send": "e2"}
+{"seq": 19, "device": "review", "kind": "revoke", "case": "R-1", "file": "X", "from": 40, "until": 70, "at": 85}
+{"seq": 20, "device": "review", "kind": "request", "case": "R-2", "file": "X", "from": 0, "until": 25, "at": 86}
+{"seq": 21, "device": "cam", "kind": "switch", "tick": 0, "boot": 8, "covered": true, "arrived": 92}
+{"seq": 22, "device": "target", "kind": "taken", "case": "R-1", "chunk": "X-c", "from": 40, "until": 70, "at": 94, "send": "e2"}
