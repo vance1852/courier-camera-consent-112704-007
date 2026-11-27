@@ -81,9 +81,16 @@ def main():
     cli = argparse.ArgumentParser(description="本地设备资料回放")
     cli.add_argument("--listen", type=int, help="回环地址的本机端口")
     cli.add_argument("--scene", type=Path, help="同格式的观测记录")
+    cli.add_argument("--audit", action="store_true", help="在回放资料之外输出值班台交付判定")
     args = cli.parse_args()
     events = observations(args.scene)
-    if args.listen is None:
+    if args.audit:
+        from desk import Desk, format_text_report
+
+        # --scene 只替换观测流；设备表、policy 与 chunks 仍来自本项目。
+        desk = Desk(ROOT, events=events)
+        print(format_text_report(desk.report()))
+    elif args.listen is None:
         print(f"读取 {len(read('devices.json'))} 个设备或来源，{len(events)} 条观测")
     else:
         with listen(events, args.listen) as server:
